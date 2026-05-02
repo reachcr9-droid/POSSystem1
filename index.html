@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ប្រព័ន្ធគ្រប់គ្រងការលក់ — Roth Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="logo-jewel"><img width="40" height="40" src="src/logo.png" alt=""/></div>
+        <div class="logo-name">Roth Shop</div>
+        <div class="logo-sub">POS System</div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">ការលក់</div>
+
+        <button class="nav-btn active" id="nav-pos" onclick="showPage('pos')">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <path d="M8 21h8M12 17v4"/>
+          </svg>
+          គណនេយ្យ
+        </button>
+
+        <button class="nav-btn" id="nav-quickadd" onclick="showPage('quickadd')">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 8v8M8 12h8"/>
+          </svg>
+          បន្ថែមរហ័ស
+        </button>
+
+        <div class="nav-section-label" style="margin-top:12px">ស្តុក</div>
+
+        <button class="nav-btn" id="nav-products" onclick="showPage('products')">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/>
+            <path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/>
+          </svg>
+          ទំនិញ
+        </button>
+
+        <div class="nav-section-label" style="margin-top:12px">របាយការណ៍</div>
+
+        <button class="nav-btn" id="nav-sales" onclick="showPage('sales')">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+          ប្រវត្តិការលក់
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span style="color:var(--gold);font-size:12px">✦</span> By Roth reach
+      </div>
+    </aside>
+
+    <main class="main" id="main-content">
+     
+    </main>
+
+  </div>
+
+  <!-- Mobile bottom navigation -->
+  <nav class="bottom-nav" id="bottom-nav">
+    <button class="bnav-btn active" id="bnav-pos" onclick="showPage('pos')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="2" y="3" width="20" height="14" rx="2"/>
+        <path d="M8 21h8M12 17v4"/>
+      </svg>
+      <span>គណនេយ្យ</span>
+    </button>
+    <button class="bnav-btn" id="bnav-quickadd" onclick="showPage('quickadd')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M12 8v8M8 12h8"/>
+      </svg>
+      <span>បន្ថែមរហ័ស</span>
+    </button>
+    <button class="bnav-btn" id="bnav-products" onclick="showPage('products')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/>
+        <path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/>
+      </svg>
+      <span>ទំនិញ</span>
+    </button>
+    <button class="bnav-btn" id="bnav-sales" onclick="showPage('sales')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+      </svg>
+      <span>ប្រវត្តិ</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

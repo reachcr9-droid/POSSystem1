@@ -1,0 +1,32 @@
+version: "3.9"
+
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: roth_shop
+    restart: unless-stopped
+    ports:
+      - "3000:80"          
+    volumes:
+      
+      - roth_data:/var/www/html/data
+    
+   
+    env_file:
+      - .env
+    environment:
+  
+      APP_ENV: production
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/api/products.php"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  roth_data:
+    driver: local
